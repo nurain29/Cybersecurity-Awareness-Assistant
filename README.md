@@ -123,13 +123,21 @@ The retrieved FAQ context is provided to the Gemini model as part of the prompt.
 
 The Cybersecurity Awareness Assistant has the following limitations:
 
-- The chatbot requires an active internet connection to communicate with the Google Gemini API.
-- Response generation depends on the availability and usage limits of the Gemini API.
-- The quality of retrieved information depends on the content and coverage of the FAQ dataset.
-- The system retrieves only the Top 3 FAQ entries during semantic search.
-- The chatbot may generate inaccurate or incomplete information when using general cybersecurity knowledge.
-- The system is designed for cybersecurity awareness and educational purposes, not as a replacement for professional cybersecurity services.
-- The application does not automatically detect, investigate, or resolve real cybersecurity incidents.
+1. **API Dependency:** The chatbot requires an active internet connection to communicate with the Google Gemini API.
+
+2. **API Usage Limits:** Response generation may be affected by API rate limits or service availability.
+
+3. **Dataset Scope:** The custom dataset contains 40 FAQ pairs. Questions outside the dataset may depend on the Gemini model's general cybersecurity knowledge.
+
+4. **Retrieval Limit:** The system retrieves only the Top 3 FAQ entries for each question.
+
+5. **Language Limitations:** English-dominant embedding models may retrieve less relevant results for some Bahasa Melayu slang or Manglish expressions.
+
+6. **Response Accuracy:** AI-generated responses may sometimes contain inaccurate or incomplete information.
+
+7. **Educational Purpose:** The chatbot provides general cybersecurity awareness information. It does not replace professional cybersecurity services or incident response.
+
+8. **No Incident Investigation:** The system does not automatically detect, investigate, or resolve real cybersecurity incidents.
 
 
 ## Generative AI Use (Tahap 3)
@@ -138,7 +146,6 @@ This project uses Generative AI as part of its chatbot functionality and develop
 
 ### Generative AI Tools
 - **Google Gemini API:** Used to generate natural-language responses to users' cybersecurity questions.
-- **ChatGPT:** Used as an assistance tool for brainstorming, code guidance, debugging, and documentation improvement.
 
 ### How Generative AI Is Used
 - Generates cybersecurity awareness responses based on retrieved FAQ information.
@@ -229,6 +236,11 @@ Cybersecurity-Awareness-Assistant/
 ├── docs/
 │   ├── architecture.md
 │   └── architecture-diagram.md
+│   └── screenshots/
+│       ├── 01_welcome_screen.png
+│       ├── 02_english_rag_answer.png
+│       ├── 03_bm_manglish_answer.png
+│       └── 04_out_of_domain_guardrail.png
 │
 ├── src/
 │   ├── __init__.py
