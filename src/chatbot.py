@@ -172,6 +172,9 @@ _CYBER_KEYWORDS = (
     "kemaskini perisian",
     "kemas kini keselamatan",
     "perbankan dalam talian",
+    "selamat tak",
+    "selamat ke",
+    "safe tak",
 )
 
 

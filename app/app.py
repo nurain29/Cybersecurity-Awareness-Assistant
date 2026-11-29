@@ -148,9 +148,7 @@ CYBER_RE = re.compile(
     r"\b(phish\w*|password|kata\s?laluan|malware|mfa|2fa|hack\w*|godam|scam|penipuan|"
     r"wi-?fi|privacy|privasi|vpn|virus|link|pautan|email|akaun|account|otp|data|"
     r"safe|selamat|secure|security|keselamatan|siber|cyber|online|dalam\s?talian)\b", re.I)
-OOD_MARKERS = ("i do not know", "i don't know", "outside my domain", "outside the scope",
-               "not related to", "i cannot answer", "i can only", "saya tidak tahu",
-               "di luar skop", "tiada kaitan", "tidak berkaitan", "saya hanya boleh")
+OOD_MARKERS = ("outside my domain", "outside the scope", "di luar skop")
 
 GREETING_REPLY = ("Hello! 👋 Hai! I'm your Cybersecurity Awareness Assistant. "
                   "Ask me about phishing, passwords, MFA, malware, privacy or safe browsing — "
@@ -171,7 +169,7 @@ OOD_BODY = ("I do not know. Please ask the Cybersecurity Awareness Assistant abo
 def answer_question(q: str) -> dict:
     ans, err = call_backend(q)
     if ans is not None:
-        if any(m in ans.lower() for m in OOD_MARKERS):
+        if ans.strip().lower().startswith(OOD_MARKERS):
             return dict(role="assistant", kind="ood", content=OOD_BODY)
         return dict(role="assistant", kind="normal", content=ans)
     return dict(role="assistant", kind=err["kind"], content=err["body"],

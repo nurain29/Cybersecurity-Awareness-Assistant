@@ -101,7 +101,7 @@ The retrieved FAQ context is provided to the Gemini model as part of the prompt.
 ## Demo
 
 ### Demo Video
-[Watch the Cybersecurity Awareness Assistant Demo](PASTE_DEMO_VIDEO_LINK_HERE)
+[Watch the Cybersecurity Awareness Assistant Demo](https://drive.google.com/drive/folders/16mqpEPNOdImUP8vEcMsIVqAjWPFMU_HW?usp=sharing)
 
 
 ## Interface Screenshots
